@@ -15,6 +15,13 @@ type TemplateSeed = {
   safety: string
   sceneType: string
   objectLabel: string
+  task: string
+  question: string
+  compare: string
+  evidence: string
+  observation: string
+  explanation: string
+  checkpoint: string
 }
 
 function buildTemplate(seed: TemplateSeed): LessonTemplate {
@@ -37,39 +44,39 @@ function buildTemplate(seed: TemplateSeed): LessonTemplate {
     content: {
       lessonDesign: {
         title: `${seed.title}：${seed.subject}融合劳动实践课`,
-        overview: `学生围绕“${seed.scenario}”完成真实劳动任务，在操作、测量和复盘中理解${seed.principle}。`,
+        overview: `${seed.scenario}课堂问题是“${seed.question}”学生用两组记录解释${seed.principle}。`,
         objectives: [
-          `能规范完成${seed.scenario}中的核心操作。`,
-          `能用观察或数据解释${seed.principle}。`,
+          `能分工完成${seed.task}，说清每位同学的职责。`,
+          `能用两组数据回答“${seed.question}”`,
           '能在分工协作中识别风险，并提出改进办法。',
         ],
-        keyPoints: [`${seed.scenario}的规范操作`, seed.principle],
-        difficultPoints: ['把劳动体验转化为有证据的学科解释'],
+        keyPoints: [`${seed.task}的操作要领`, seed.principle],
+        difficultPoints: [seed.explanation],
         materials: [seed.material, '测量记录单', '安全检查表'],
         safetyNotes: [seed.safety, '操作前明确分工，异常情况立即停止并报告教师'],
         teachingProcess: [
           {
             stage: '情境导入', minutes: 5,
-            teacherActions: [`展示${seed.scenario}的真实任务`, '提出需要解决的劳动问题'],
+            teacherActions: [`展示${seed.task}的器材`, seed.question],
             studentActions: ['观察任务条件', '交流已有经验并提出猜想'],
             intention: '激活经验，形成需要用实践回答的问题。',
           },
           {
             stage: '原理探究', minutes: 10,
-            teacherActions: ['示范测量方法', `引导学生关注${seed.principle}`],
+            teacherActions: ['示范测量方法', seed.compare],
             studentActions: ['完成对照观察', '记录关键数据与现象'],
             intention: '建立劳动操作与学科知识之间的证据链。',
           },
           {
             stage: '劳动实践', minutes: practiceMinutes,
             teacherActions: ['巡视安全与分工', '用追问帮助小组修正方案'],
-            studentActions: [`小组完成${seed.scenario}`, '记录问题并迭代操作方法'],
+            studentActions: [seed.evidence, '交换角色并复测'],
             intention: '在真实操作中形成技能、责任与合作意识。',
           },
           {
             stage: '评价反思', minutes: 5,
-            teacherActions: ['组织成果展示', '引导依据量规开展自评互评'],
-            studentActions: ['展示证据', '总结方法并提出一次改进'],
+            teacherActions: ['比较两组记录', seed.checkpoint],
+            studentActions: ['展示证据', seed.explanation],
             intention: '让评价回到劳动过程与可观察证据。',
           },
         ],
@@ -77,21 +84,21 @@ function buildTemplate(seed: TemplateSeed): LessonTemplate {
       },
       studentTaskSheet: {
         title: `${seed.title}学习任务单`,
-        taskGoal: `安全、协作地完成${seed.scenario}，并用记录解释${seed.principle}。`,
+        taskGoal: `分工完成${seed.task}，回答“${seed.question}”`,
         preparation: [seed.material, '完成小组角色分工', '检查操作区域与器材'],
-        steps: ['明确任务与成功标准', '完成第一次操作并记录', '改变一个条件进行对照', '比较证据并改进方案', '提交成果与个人反思'],
+        steps: ['分配操作、记录和检查任务，写出预测。', seed.compare, seed.evidence, '交换角色再做一次，核对数据。', seed.explanation],
         recordPrompts: [
           { label: '我们的变量', hint: '写出本组主动改变和保持不变的条件。' },
-          { label: '观察与数据', hint: '记录能够支持结论的现象、测量值或照片编号。' },
+          { label: '观察与数据', hint: seed.observation },
           { label: '改进证据', hint: '说明第二次操作改变了什么，效果如何。' },
         ],
-        reflectionQuestions: ['哪项分工最影响任务效率？', `哪些证据能够说明${seed.principle}？`, '本组还需要改进哪一项安全行为？'],
+        reflectionQuestions: ['哪项分工最影响任务效率？', seed.question, '本组还需要改进哪一项安全行为？'],
       },
       rubric: {
         title: `${seed.title}过程性评价量表`,
         dimensions: [
           { dimension: '劳动技能', excellent: '操作规范熟练，能主动优化步骤。', competent: '能够按要求完成操作，偶有提醒。', developing: '需要持续指导才能完成关键操作。' },
-          { dimension: '科学理解', excellent: '能用两项以上证据准确解释原理。', competent: '能结合现象作出基本解释。', developing: '结论与证据之间尚未建立联系。' },
+          { dimension: '科学理解', excellent: seed.checkpoint, competent: '能结合现象作出基本解释。', developing: '结论与证据之间尚未建立联系。' },
           { dimension: '安全意识', excellent: '主动检查风险并提醒同伴。', competent: '能遵守安全规范。', developing: '在提醒后才能执行安全要求。' },
           { dimension: '协作反思', excellent: '分工清晰，反思具体且提出可行改进。', competent: '能参与合作并完成反思。', developing: '分工或反思缺少具体证据。' },
         ],
@@ -113,7 +120,7 @@ function buildTemplate(seed: TemplateSeed): LessonTemplate {
         ],
         captions: [{ at: 2, text: `探究：改变条件，观察${seed.principle}` }, { at: 24, text: '对比证据，而不是只凭感觉下结论' }],
         principle: seed.principle,
-        teacherTip: `先让学生预测，再播放演示；暂停后请学生用自己的记录解释${seed.principle}。`,
+        teacherTip: `${seed.question}请学生先预测，再暂停演示核对读数。${seed.explanation}`,
         safetyNotes: [seed.safety],
       },
     },
@@ -129,6 +136,12 @@ export const lessonTemplates: LessonTemplate[] = [
     subject: '物理', knowledgePoints: ['功', '力的分解', '机械效率'], focuses: ['劳动技能', '科学理解', '安全意识'],
     material: '斜面板、测力计与重物箱', principle: '斜面倾角、移动距离与所需拉力之间的关系', safety: '检查斜面与支架固定是否牢靠，搬运时保持通道畅通',
     sceneType: 'inclined-plane', objectLabel: '器材箱',
+    task: '器材箱搬运', question: '同样的高度，坡越缓就越省功吗？',
+    compare: '用同一只箱子和同种板面，比较到达同一高度的两种坡度。',
+    evidence: '分别记录匀速时沿坡的拉力和箱子沿坡移动的距离。',
+    observation: '两次拉力（牛）、路程（米）和拉力做的功（焦）。',
+    explanation: '比较两次拉力与路程的乘积，解释摩擦对做功的影响。',
+    checkpoint: '能用两组拉力和路程区分省力与省功。',
   }),
   buildTemplate({
     id: 'lever-weighing', title: '杠杆称量', summary: '在手工称量任务中理解杠杆平衡，体会精确劳动与传统工具智慧。',
@@ -136,6 +149,12 @@ export const lessonTemplates: LessonTemplate[] = [
     subject: '物理', knowledgePoints: ['杠杆平衡', '力矩'], focuses: ['劳动技能', '科学理解', '协作反思'],
     material: '简易杆秤、砝码与食材模型', principle: '动力与动力臂、阻力与阻力臂的平衡关系', safety: '检查支点与挂钩是否牢固，避免重物突然滑落',
     sceneType: 'lever', objectLabel: '待称物',
+    task: '杆秤称量', question: '秤杆水平时，一定已经称准了吗？',
+    compare: '固定支点、食材和秤砣，比较扶平调砣与自然平衡时的位置。',
+    evidence: '记录两次秤砣到支点的距离，注明手是否仍在扶平。',
+    observation: '两次力臂（厘米）、扶平状态和秤杆是否水平。',
+    explanation: '用两侧力矩说明为什么手仍在扶平时不能读数。',
+    checkpoint: '能区分扶平与平衡，指出手的力矩并核对读数。',
   }),
   buildTemplate({
     id: 'pulley-watering', title: '滑轮提水', summary: '完成校园浇灌任务，比较定滑轮与动滑轮的劳动效率和用力特点。',
@@ -143,6 +162,12 @@ export const lessonTemplates: LessonTemplate[] = [
     subject: '科学', knowledgePoints: ['定滑轮', '动滑轮', '省力关系'], focuses: ['劳动技能', '科学理解', '安全意识'],
     material: '滑轮组、水桶、绳索与量杯', principle: '不同滑轮结构对用力方向和大小的影响', safety: '检查绳索磨损与绳结，任何人不得站在水桶正下方',
     sceneType: 'pulley', objectLabel: '水桶',
+    task: '滑轮提水', question: '两段绳托着水桶，手要多拉多少绳？',
+    compare: '用同一桶水，比较定滑轮和一动一定滑轮组，提升高度相同。',
+    evidence: '数承重绳段，标出绳端起点和终点，量出拉绳距离。',
+    observation: '两次承重绳段数、提升高度（厘米）和拉绳距离（厘米）。',
+    explanation: '用测量结果解释两段绳如何一起托住水桶。',
+    checkpoint: '能指对承重绳段，并用两次测量说明距离如何改变。',
   }),
 ]
 

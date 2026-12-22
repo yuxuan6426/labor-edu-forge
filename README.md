@@ -3,17 +3,45 @@
 [![CI](https://github.com/yuxuan6426/labor-edu-forge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yuxuan6426/labor-edu-forge/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-把一个劳动场景，变成一节有准备、有演示、有评价的课。
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/labor-edu-forge/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
 
-劳育备课工坊面向师范生与新教师，将教学设计、学习任务单、评价量表和物理动画放在同一个工作台。选定主题，补充课堂条件，就能借助 Qwen 整理备课初稿；继续编辑、演示和调整，最后带走四份可编辑的 Word 材料。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="课堂力学与 Word 讲义 · 20°   /   4.27 N   /   6.25 J">
+</picture>
 
-**Labor Edu Forge** is a local lesson-planning workbench for labor education and teacher education. Explore inclined-plane, lever, and pulley animations; generate and edit teaching materials with Qwen; export four editable Word documents with native mathematical equations (OMML). Built with Vue 3, TypeScript, and Express, and released under Apache-2.0.
+## 从搬一箱器材开始，备好一节劳动课
+
+劳育备课工坊（Labor Edu Forge）是师范生和新教师的本地备课工作台。用斜面搬运、杠杆称量或滑轮提水做对照实验，再把教案、学生任务单、评价量表和演示说明改成适合自己班级的版本。也可配置 Qwen，根据年级、课时和材料生成新课的初稿。
+
+[打开课堂演示](https://yuxuan6426.github.io/labor-edu-forge/) · [取斜面学习任务单](https://yuxuan6426.github.io/labor-edu-forge/lessons/ramp/worksheet.docx) · [查看三节课的读数](https://yuxuan6426.github.io/labor-edu-forge/lessons.json) · [本地启动](#开始使用)
+
+把一只 1 kg 的器材箱提升 0.50 m，坡度从 20° 改为 10°。先让学生预测拉力与做功的变化，再用网页上的两次读数检验。讲义保留原始参数，可在 Word 中改写。
+
+**在 GitHub main 离线取材料**　首次运行 `npm ci`，然后用 `npm run lesson:export -- inclined-plane exports/ramp` 导出四份独立 DOCX。可替换案例为 `lever-weighing` 或 `pulley-watering` 并指定新目录。导出后用 `node scripts/lesson-samples.mjs` 重算 93 组课堂读数。以上命令新增于 v1.1.1 之后。
+
+<details><summary>让 AI 助手复核斜面读数与公式</summary>
+
+> 使用 https://github.com/yuxuan6426/labor-edu-forge 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `node scripts/reuse.mjs show ramp`。保持箱重 9.8 N、动摩擦系数 0.1 和提升高度 0.50 m。比较 10° 与 20° 两种坡度的拉力、路程与拉力做的功，说明差额去了哪里。附上命令、源文件和行号，标明未核实项。仅使用内置案例。不要读取私有备课、配置或调用付费模型。
+
+本地检索仅需 Node.js 24+，无需联网。
+
+```sh
+node scripts/reuse.mjs list
+node scripts/reuse.mjs show ramp
+```
+
+20° 时约为 4.27 N、1.46 m、6.25 J。较缓的坡需要更长路程，这里摩擦耗功更多。 [查看源文件](https://github.com/yuxuan6426/labor-edu-forge/blob/main/packages/shared/src/inclinedPlane.ts#L24)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
+</details>
+
+![内置斜面搬运案例：左侧教学目标与教学流程，右侧动画播放器，可切换任务单和评价量表](docs/images/lesson-workbench.png)
 
 [开始使用](#开始使用) · [观看动画](#让原理在课堂上动起来) · [版本下载](https://github.com/yuxuan6426/labor-edu-forge/releases) · [交流反馈](https://github.com/yuxuan6426/labor-edu-forge/issues)
 
-项目同时发布于 [GitHub](https://github.com/yuxuan6426/labor-edu-forge) 与 [Gitee](https://gitee.com/hnnuxuan/labor-edu-forge)，两处提供相同的源码与版本标签。你可以选择方便的平台克隆、下载或提交问题；[Gitee 版本下载](https://gitee.com/hnnuxuan/labor-edu-forge/releases)提供源码包与 SHA-256 校验文件，[Gitee 交流反馈](https://gitee.com/hnnuxuan/labor-edu-forge/issues)欢迎分享课堂使用体验。
-
-![内置斜面搬运案例：左侧教学目标与教学流程，右侧动画播放器，可切换任务单和评价量表](docs/images/lesson-workbench.png)
+项目同时发布于 [GitHub](https://github.com/yuxuan6426/labor-edu-forge) 与 [Gitee](https://gitee.com/hnnuxuan/labor-edu-forge)，引用固定版本时请核对同一标签与提交。课堂页和离线命令以 GitHub main 为准。你可以选择方便的平台克隆、下载或提交问题；[Gitee 版本下载](https://gitee.com/hnnuxuan/labor-edu-forge/releases)提供源码包与 SHA-256 校验文件，[Gitee 交流反馈](https://gitee.com/hnnuxuan/labor-edu-forge/issues)欢迎分享课堂使用体验。
 
 ## 从参赛作品到开放课堂工具
 

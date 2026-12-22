@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -42,7 +43,30 @@ function scan(buffer, source) {
 }
 function checkPath(name, source) { if (privatePath(name)) report(source, 'private/generated file is publishable') }
 
+// Only the independent site may carry the individually reviewed built-in handouts.
+// The worktree, index, source history and every other ref still reject generated files.
+function publishedHandouts() {
+  if (!allRefs) return new Set()
+  const refs = git('for-each-ref', '--format=%(refname)').toString().trim().split('\n').filter(Boolean)
+  const isSite = ref => ref === 'refs/heads/gh-pages' || ref === 'refs/remotes/origin/gh-pages'
+  const pages = refs.filter(isSite)
+  if (!pages.length) return new Set()
+  const lines = targets => git('rev-list', '--objects', ...targets).toString().trim().split('\n')
+  const source = new Set(lines(['HEAD', ...refs.filter(ref => !isSite(ref))]).map(row => row.split(' ')[0]))
+  const approved = new Set()
+  let manifest
+  for (const row of lines(pages)) {
+    const [sha, name] = row.split(' ')
+    if (!name || !/^lessons\/(ramp|lever|pulley)\/(lesson|worksheet|rubric|demo)\.docx$/.test(name) || source.has(sha)) continue
+    manifest ??= JSON.parse(git('show','HEAD:docs/public-handouts.json').toString())
+    const digest = createHash('sha256').update(git('cat-file', 'blob', sha)).digest('hex')
+    if (Array.isArray(manifest[name]) && manifest[name].includes(digest)) approved.add(row)
+  }
+  return approved
+}
+
 try {
+  const published = publishedHandouts()
   const files = [...new Set(git('ls-files', '--cached', '--others', '--exclude-standard', '-z').toString().split('\0').filter(Boolean))]
   for (const name of files) {
     checkPath(name, `worktree/${name}`)
@@ -65,7 +89,7 @@ try {
     if (split < 0) continue
     const sha = object.slice(0, split), name = object.slice(split + 1)
     if (type !== 'blob') continue
-    checkPath(name, `history/${sha.slice(0, 8)}/${name}`)
+    if (!published.has(object)) checkPath(name, `history/${sha.slice(0, 8)}/${name}`)
     if (!blobs.has(sha)) blobs.set(sha, `history/${sha.slice(0, 8)}/${name}`)
   }
   // Include unreachable and packed objects after a history cleanup. Commit/tag

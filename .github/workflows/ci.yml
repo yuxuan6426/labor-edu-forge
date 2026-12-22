@@ -31,6 +31,12 @@ jobs:
       - run: npm run security:history
       - run: npm run license:check
       - run: npm audit --audit-level=high
+      - name: Verify built-in classroom exports
+        run: |
+          node scripts/lesson-samples.mjs > "$RUNNER_TEMP/lesson-samples.json"
+          node scripts/export-lesson.mjs inclined-plane "$RUNNER_TEMP/ramp"
+          test "$(find "$RUNNER_TEMP/ramp" -type f -name '*.docx' | wc -l)" -eq 4
+          node scripts/reuse.mjs show ramp
       - run: npm run test:e2e
 
   secrets:

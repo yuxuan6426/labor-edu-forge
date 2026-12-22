@@ -59,7 +59,7 @@
             <div v-if="!readonly" class="refine-box"><h3>用自然语言优化动画</h3><p>{{ refineExample }}</p><textarea aria-label="动画修改要求" v-model="refineInstruction" rows="3" maxlength="500" /><button class="button primary" :disabled="refining || refineInstruction.trim().length < 2" @click="runRefine">{{ refining ? '正在优化…' : '优化动画' }}</button><p v-if="refining" role="status">正在按要求调整动画，可能需要数分钟。完成前请保持页面打开。</p><span v-if="refineError" class="error-text" role="alert">{{ refineError }}</span></div>
           </TabsContent>
         </fieldset>
-        <aside class="animation-pane"><h2>动画演示</h2><AnimationPlayer :spec="draft.animation" /><h3>教师提示</h3><p><MathText :text="draft.animation.teacherTip" legacy /></p><p class="info-note"><Info :size="18" />动画由 AI 生成，仅做教学参考，请结合实际学情使用。</p></aside>
+        <aside class="animation-pane"><h2>动画演示</h2><AnimationPlayer :spec="draft.animation" /><h3>教师提示</h3><p><MathText :text="draft.animation.teacherTip" legacy /></p><p class="info-note"><Info :size="18" />{{ readonly ? '内置案例按力学模型计算，课堂使用时请结合实际测量。' : 'AI 辅助编写了演示内容，请核对参数、原理与课堂条件。' }}</p></aside>
       </div>
     </TabsRoot>
   </section>

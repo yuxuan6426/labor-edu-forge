@@ -1,6 +1,20 @@
 {
-  "catalogVersion": 1,
-  "reviewedOn": "2026-10-18",
+  "catalogVersion": 2,
+  "reviewedOn": "2026-12-22",
+  "scope": "GitHub main additions after v1.1.1. Verify platform and commit separately.",
+  "classroom": {
+    "page": "https://yuxuan6426.github.io/labor-edu-forge/",
+    "branch": "gh-pages",
+    "languages": ["zh-CN", "en"],
+    "handoutLanguage": "zh-CN",
+    "documentsPerCase": 4,
+    "builtInCases": ["inclined-plane", "lever-weighing", "pulley-watering"],
+    "export": "npm run lesson:export -- inclined-plane exports/ramp",
+    "readings": "node scripts/lesson-samples.mjs",
+    "readingsPrerequisite": "npm ci && npm run build -w @labor-edu-forge/server",
+    "agentTasks": "agent.json",
+    "lookup": "node scripts/reuse.mjs list"
+  },
   "id": "labor-edu-forge",
   "name": "劳育备课工坊",
   "englishName": "Labor Edu Forge",
@@ -16,6 +30,7 @@
   "topics": ["劳动教育", "备课", "lesson planning", "physics animation", "Qwen", "DOCX", "OMML"],
   "runtime": { "node": ">=24", "packageManager": "npm", "install": "npm ci", "startDevelopment": "npm run dev", "frontendPort": 5173, "apiPort": 37856, "deployment": "local single-user" },
   "features": [
+    { "id": "offline-classroom-kit", "requiresModel": false, "evidence": ["scripts/export-lesson.mjs", "scripts/lesson-samples.mjs", "server/src/services/exportService.ts", "tests/wordMath.test.ts"] },
     { "id": "lesson-generation", "requiresModel": true, "evidence": ["server/src/services/qwenProvider.ts", "packages/shared/src/index.ts"] },
     { "id": "editing-and-autosave", "requiresModel": false, "evidence": ["client/src/lib/saveQueue.ts", "server/src/services/projectRepository.ts"] },
     { "id": "built-in-animation-playback", "requiresModel": false, "examples": ["inclined-plane transport", "lever weighing", "pulley lifting"], "evidence": ["server/src/data/templates.ts", "packages/shared/src/inclinedPlane.ts", "packages/shared/src/mechanics.ts"] },

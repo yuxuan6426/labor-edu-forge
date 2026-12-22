@@ -72,6 +72,7 @@ test('three-step flow creates, edits and exports a project', async ({ page }, te
 test('all built-in diagrams render math and retain playback controls', async ({ page }) => {
   for (const id of ['inclined-plane', 'lever-weighing', 'pulley-watering']) {
     await page.goto(`/templates/${id}`)
+    await expect(page.locator('.info-note').first()).toContainText('内置案例按力学模型计算')
     await page.getByRole('tab', { name: '动画演示', exact: true }).click()
     await expect(page.locator('.animation-stage .katex').first()).toBeVisible()
     await expect(page.locator('.katex-error')).toHaveCount(0)

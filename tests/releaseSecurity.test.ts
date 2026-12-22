@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -21,6 +22,41 @@ describe('release safeguards', () => {
       }
     } finally { rmSync(dir, {recursive:true,force:true}) }
   })
+
+  it('only recognizes reviewed classroom documents from the dedicated Pages history', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'labor-edu-pages-'))
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, stdio: 'pipe' })
+    const commit = () => {
+      git('add','.')
+      git('-c','user.name=Pages Test','-c','user.email=test@example.invalid','commit','-qm','public example')
+    }
+    const scan = () => spawnSync(process.execPath, [path.join(root,'scripts/security-check.mjs'),'--all-refs'], { cwd: dir, encoding: 'utf8' })
+    try {
+      for (const folder of ['server','client','docs']) mkdirSync(path.join(dir, folder))
+      git('init','-q','-b','main')
+      const file = 'lessons/ramp/worksheet.docx'
+      const bytes = 'public demonstration'
+      const digest = createHash('sha256').update(bytes).digest('hex')
+      writeFileSync(path.join(dir,'docs/public-handouts.json'),JSON.stringify({ [file]: [digest] }))
+      commit()
+      git('switch','-qc','gh-pages')
+      mkdirSync(path.join(dir,'lessons/ramp'),{recursive:true})
+      writeFileSync(path.join(dir,file),bytes)
+      commit()
+      git('switch','-q','main')
+      expect(scan().status).toBe(0)
+      git('switch','-qc','draft','gh-pages')
+      expect(scan().status).toBe(1)
+      git('switch','-q','gh-pages')
+      git('branch','-d','draft')
+      writeFileSync(path.join(dir,file),'new unreviewed document')
+      commit()
+      git('switch','-q','main')
+      const changed = scan()
+      expect(changed.status).toBe(1)
+      expect(changed.stderr).toContain(file)
+    } finally { rmSync(dir, {recursive:true,force:true}) }
+  }, 30000)
 
   it('detects a removed historical credential without printing its value', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'labor-edu-security-'))

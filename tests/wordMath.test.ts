@@ -34,6 +34,17 @@ describe('editable Word equations', () => {
     expect(dom.documentElement.tagName).toBe('w:document')
   })
 
+  it('keeps the friction term editable in the unmodified ramp lesson', async () => {
+    const template = lessonTemplates.find(item => item.id === 'inclined-plane')!
+    const project = { ...template.content, input: template.input, id: 'ramp', createdAt: '', updatedAt: '' }
+    const zip = await JSZip.loadAsync(await buildProjectArchive(project))
+    const { dom } = await xmlOf(await zip.file('04_动画演示说明.docx')!.async('nodebuffer'))
+    const equations = Array.from(dom.getElementsByTagNameNS(mathNS, 'oMath')).map(node => node.textContent)
+    expect(equations).toContain('Fs=mgh+fs')
+    expect(dom.documentElement.textContent?.match(/持续 30 秒/g)).toHaveLength(1)
+    expect(dom.documentElement.textContent).toContain('器材箱、F、mg、N、f')
+  })
+
   it('exports all four documents with native equations in body, table, task and animation', async () => {
     for (const template of lessonTemplates) {
       const project = structuredClone({ ...template.content, input: template.input, id: 'export-test', createdAt: '', updatedAt: '' }) as LessonProject

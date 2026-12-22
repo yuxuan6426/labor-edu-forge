@@ -18,6 +18,13 @@ describe('mathematical text presentation', () => {
     expect(splitMathText('备课 API 版本 1.0.0')).toEqual([{ text: '备课 API 版本 1.0.0' }])
   })
 
+  it('renders friction work from the built-in ramp without interpreting assignments as equations', () => {
+    const parts = splitMathText('无摩擦时 Fs=mgh；有摩擦时 Fs=mgh+fs，不省功。', true)
+    expect(parts.filter(part => part.html).map(part => part.text)).toEqual(['Fs=mgh', 'Fs=mgh+fs'])
+    expect(splitMathText('fs=1', true).some(part => part.html)).toBe(false)
+    expect(splitMathText('Fs=mgh+fs').some(part => part.html)).toBe(false)
+  })
+
   it('keeps HTML and invalid math as escaped text candidates, never raw HTML', () => {
     const input = '<img src=x onerror=alert(1)> ' + String.raw`\(\unknown{<script>}\)`
     const parts = splitMathText(input)

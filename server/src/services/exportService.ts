@@ -14,6 +14,8 @@ import {
 import type { LessonProject } from '@labor-edu-forge/shared'
 import { documentFont, wordRuns } from './wordMath.js'
 
+type DocumentInput = Omit<LessonProject, 'id' | 'createdAt' | 'updatedAt'>
+
 const title = (text: string) => new Paragraph({ children: wordRuns(text), heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER })
 const heading = (text: string) => new Paragraph({ children: wordRuns(text), heading: HeadingLevel.HEADING_1 })
 const line = (text: string, legacy = true, keepNext = false) => new Paragraph({ children: wordRuns(text, legacy), keepNext, spacing: { after: 100, line: 280 } })
@@ -32,7 +34,7 @@ function documentWith(children: Array<Paragraph | Table>) {
   })
 }
 
-async function lessonDesignDoc(project: LessonProject) {
+async function lessonDesignDoc(project: DocumentInput) {
   const lesson = project.lessonDesign
   const processTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
@@ -60,7 +62,7 @@ async function lessonDesignDoc(project: LessonProject) {
   ]))
 }
 
-async function taskSheetDoc(project: LessonProject) {
+async function taskSheetDoc(project: DocumentInput) {
   const task = project.studentTaskSheet
   return Packer.toBuffer(documentWith([
     title(task.title), heading('任务目标'), line(task.taskGoal),
@@ -71,7 +73,7 @@ async function taskSheetDoc(project: LessonProject) {
   ]))
 }
 
-async function rubricDoc(project: LessonProject) {
+async function rubricDoc(project: DocumentInput) {
   const rubric = project.rubric
   return Packer.toBuffer(documentWith([
     title(rubric.title),
@@ -88,28 +90,42 @@ async function rubricDoc(project: LessonProject) {
   ]))
 }
 
-async function animationDoc(project: LessonProject) {
+// One classroom cue per simultaneous action, even when the ramp moves five SVG objects together.
+function cues(animation: LessonProject['animation']) {
+  const groups = new Map<string, { at: number, action: string, duration?: number, labels: string[] }>()
+  const actions = { move: '移动', rotate: '转动', highlight: '突出显示', showText: '更新说明', fade: '调整显隐' }
+  for (const { at, action, duration, targetId } of animation.timeline) {
+    const key = JSON.stringify([at, action, duration])
+    const label = animation.objects.find(item => item.id === targetId)?.label ?? targetId
+    if (!groups.has(key)) groups.set(key, { at, action: actions[action], duration, labels: [] })
+    groups.get(key)!.labels.push(label)
+  }
+  return Array.from(groups.values()).sort((a, b) => a.at - b.at).map(({ at, action, duration, labels }) =>
+    line(`${at} 秒：${labels.join('、')}开始${action}${duration ? `，持续 ${duration} 秒` : ''}。`, true))
+}
+
+async function animationDoc(project: DocumentInput) {
   const animation = project.animation
   return Packer.toBuffer(documentWith([
     title(animation.title),
     heading('演示原理'), line(animation.principle, true),
     heading('课堂使用提示'), line(animation.teacherTip, true),
-    heading('演示步骤'), ...animation.timeline.map((item) => {
-      const label = animation.objects.find(object => object.id === item.targetId)?.label ?? item.targetId
-      const action = { move: '移动', rotate: '转动', highlight: '突出显示', appear: '出现', disappear: '隐藏', showText: '更新说明', fade: '调整显隐' }[item.action] ?? '演示'
-      return line(`${item.at} 秒：${label}开始${action}${item.duration ? `，持续 ${item.duration} 秒` : ''}。`, true)
-    }),
+    heading('演示步骤'), ...cues(animation),
     heading('字幕'), ...animation.captions.map((item) => line(`${item.at} 秒：${item.text}`, true)),
     heading('安全提示'), ...bullets(animation.safetyNotes),
   ]))
 }
 
-export async function buildProjectArchive(project: LessonProject) {
-  const zip = new JSZip()
+export async function buildProjectDocuments(project: DocumentInput) {
   const documents = await Promise.all([
     lessonDesignDoc(project), taskSheetDoc(project), rubricDoc(project), animationDoc(project),
   ])
   const names = ['01_教学设计.docx', '02_学习任务单.docx', '03_评价量表.docx', '04_动画演示说明.docx']
-  documents.forEach((buffer, index) => zip.file(names[index], buffer))
+  return documents.map((buffer, index) => ({ name: names[index], buffer }))
+}
+
+export async function buildProjectArchive(project: LessonProject) {
+  const zip = new JSZip()
+  for (const { name, buffer } of await buildProjectDocuments(project)) zip.file(name, buffer)
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 6 } })
 }

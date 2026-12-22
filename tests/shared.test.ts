@@ -11,6 +11,19 @@ describe('shared schemas', () => {
     }
   })
 
+  it('matches class length and connects the question to case-specific observations', () => {
+    for (const { input, content } of lessonTemplates) {
+      const { lessonDesign, studentTaskSheet, rubric, animation } = content
+      expect(lessonDesign.teachingProcess.reduce((sum, step) => sum + step.minutes, 0)).toBe(input.durationMinutes)
+      const question = studentTaskSheet.reflectionQuestions[1]
+      expect(lessonDesign.overview).toContain(question)
+      expect(animation.teacherTip).toContain(question)
+      expect(studentTaskSheet.recordPrompts[1].hint).toContain('两次')
+      expect(lessonDesign.teachingProcess.at(-1)?.teacherActions).toContain(rubric.dimensions[1].excellent)
+    }
+    expect(new Set(lessonTemplates.map(t => t.content.studentTaskSheet.steps[1])).size).toBe(3)
+  })
+
   it('rejects unsafe animation actions and missing targets', () => {
     const animation = structuredClone(lessonTemplates[0].content.animation) as unknown as { timeline: Array<Record<string, unknown>> }
     animation.timeline[0].action = 'executeScript'

@@ -2,6 +2,7 @@
   "name": "labor-edu-forge",
   "version": "1.1.1",
   "private": true,
+  "type": "module",
   "license": "Apache-2.0",
   "description": "面向师范生与新教师的劳动教育备课工作台",
   "workspaces": [
@@ -17,7 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "license:check": "license-checker-rseidelsohn --production --excludePrivatePackages --onlyAllow \"MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;0BSD;CC0-1.0;Unlicense;OFL-1.1\"",
+    "license:check": "node scripts/check-licenses.mjs",
     "check": "npm run security:check && npm run typecheck && npm run test && npm run build",
     "prepare": "npm run build -w @labor-edu-forge/shared",
     "predev": "npm run build -w @labor-edu-forge/shared",
@@ -29,10 +30,11 @@
     "security:check": "node scripts/security-check.mjs",
     "security:history": "node scripts/security-check.mjs --all-refs",
     "security:all": "node scripts/security-check.mjs --all-objects",
-    "release:source": "npm run build && node scripts/package-source.mjs"
+    "release:source": "npm run build && node scripts/package-source.mjs",
+    "prelesson:export": "npm run build -w @labor-edu-forge/shared && npm run build -w @labor-edu-forge/server",
+    "lesson:export": "node scripts/export-lesson.mjs"
   },
   "devDependencies": {
-    "license-checker-rseidelsohn": "5.0.1",
     "@playwright/test": "1.62.1",
     "@types/supertest": "^6.0.3",
     "concurrently": "^9.2.1",

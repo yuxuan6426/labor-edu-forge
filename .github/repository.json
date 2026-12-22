@@ -1,0 +1,24 @@
+{
+  "repository": "yuxuan6426/labor-edu-forge",
+  "homepage": "https://yuxuan6426.github.io/labor-edu-forge/",
+  "description": "劳育备课工坊 | Labor Edu Forge：Qwen 辅助劳动教育备课、物理动画与可编辑 Word 公式。Local lesson planning for teacher education.",
+  "topics": [
+    "docx",
+    "educational-technology",
+    "labor-education",
+    "lesson-planning",
+    "omml",
+    "physics-simulation",
+    "qwen",
+    "teacher-education",
+    "typescript",
+    "vue3",
+    "physics-education",
+    "classroom",
+    "interactive-simulation",
+    "lesson-plan",
+    "katex",
+    "offline-first",
+    "ai-agents"
+  ]
+}

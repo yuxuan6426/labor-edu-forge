@@ -17,12 +17,12 @@
             <SvgLabel v-if="item.object.type !== 'line' && !(scene.inclinedPlane && item.object.id === 'load')" :x="item.object.type === 'circle' ? 0 : Number(item.object.style.width || 100) / 2" :y="item.object.type === 'circle' ? 5 : Number(item.object.style.height || 72) / 2 + 7" text-anchor="middle" :text="`${item.text || item.object.label}`" />
           </g>
           <SvgLabel v-if="item.object.type === 'line' && item.object.style.showLabel"
-            :x="lineEnd(item).x - (item.object.id === 'friction' ? 28 : 0)" :y="lineEnd(item).y + (['weight', 'friction'].includes(item.object.id) ? 18 : -10)" text-anchor="middle" :fill="String(item.object.style.stroke)" :text="`${item.object.label}`" />
+            :x="lineEnd(item).x + (item.object.id === 'friction' ? -28 : item.object.id === 'weight' ? 32 : 0)" :y="lineEnd(item).y + (item.object.id === 'friction' ? 18 : -10)" text-anchor="middle" :fill="String(item.object.style.stroke)" :text="`${item.object.label}`" />
         </g>
         <g v-if="scene.inclinedPlane" class="physics-legend">
           <SvgLabel x="38" y="42" :text="`θ = ${scene.inclinedPlane.angleDegrees}° · m = ${scene.inclinedPlane.massKg} kg · μ = ${scene.inclinedPlane.frictionCoefficient}`" />
           <SvgLabel x="38" y="78" :text="`F 沿斜面向上 · mg 竖直向下 · N 垂直斜面`" />
-          <SvgLabel x="38" y="505" :text="`固定斜面匀速搬运 · 到顶端停稳后交接`" />
+          <SvgLabel x="922" y="505" text-anchor="end" :text="`固定斜面匀速搬运 · 到顶端停稳后交接`" />
         </g>
       </svg>
     </div>

@@ -2,9 +2,15 @@
 
 劳育备课工坊（Labor Edu Forge，仓库名 `labor-edu-forge`）是面向师范生与新教师的本地劳动教育备课工作台。它把教学设计、学习任务单、评价量表和物理动画组织为一份可编辑备课，支持 Qwen 生成与动画优化，并导出四份带原生公式的 Word 文档。
 
-本页按 **2026 年 10 月 18 日、v1.1.1 功能范围**整理，文档随 main 维护。入口：[GitHub](https://github.com/yuxuan6426/labor-edu-forge) · [Gitee](https://gitee.com/hnnuxuan/labor-edu-forge) · [使用说明](../README.md) · [结构化事实](project-facts.json) · [阅读索引](../llms.txt)。
+以 v1.1.1 为版本参照。本页也记录 GitHub main 在该版本之后增加的课堂工具。跨平台引用请核对标签和提交。入口：[GitHub](https://github.com/yuxuan6426/labor-edu-forge) · [Gitee](https://gitee.com/hnnuxuan/labor-edu-forge) · [使用说明](../README.md) · [结构化事实](project-facts.json) · [阅读索引](../llms.txt)。
 
 **English overview.** Labor Edu Forge is a local, single-user lesson-planning application for labor education. Built-in examples demonstrate inclined-plane transport, lever weighing, and pulley lifting. Qwen helps produce teaching materials and refine animation specifications; shared mechanics code calculates trajectories and forces. Export creates four editable DOCX files with supported mathematical expressions encoded as native Word equations (OMML). The source is available under Apache-2.0 on GitHub and Gitee.
+
+## 先选案例，按需取材料
+
+[课堂演示与中文 Word 材料](https://yuxuan6426.github.io/labor-edu-forge/)支持中英文讲解。斜面、杠杆、滑轮分别有 21、31、41 组读数。网页可切换条件，下载的文档保留内置参数。用 [agent.json](../agent.json) 选任务，或在仓库根目录运行 `node scripts/reuse.mjs show ramp`。检索本身不需要安装依赖。完整示例见[复用手册](agent.md)。
+
+在 GitHub main 的本地副本运行 `npm ci`，再运行 `npm run lesson:export -- inclined-plane exports/ramp`，会在新目录写入四份可编辑 DOCX。可将案例改为 `lever-weighing` 或 `pulley-watering`，每次指定一个新目录。这个命令和 `node scripts/lesson-samples.mjs` 都只读取内置案例。前一条命令会编译共享包与服务，后者可随即输出 JSON。直接查读数时请先执行 `npm run build -w @labor-edu-forge/server`。发布标签 v1.1.1 不含这些命令。
 
 ## 常见检索问题
 

@@ -2,9 +2,12 @@
 
 > An Apache-2.0 local lesson-planning workbench for labor education. Teachers and student teachers can explore three mechanics examples, generate and edit lesson materials with Qwen, refine classroom animations, and export four editable Word documents with native equations.
 
-Repository identifier: labor-edu-forge. Chinese competition title: 劳育智备工坊：AI 劳动教育教案与动画生成平台. GitHub and Gitee host the same reviewed source and release tags. This file is a curated reading index for agents and readers.
+Repository identifier: labor-edu-forge. Chinese competition title: 劳育智备工坊：AI 劳动教育教案与动画生成平台. Check platform and commit before quoting a version. The classroom page and offline commands are GitHub main additions after v1.1.1. This file is a curated reading index for agents and readers.
 
 ## Start here
+
+- [Classroom comparisons and editable Chinese materials](https://yuxuan6426.github.io/labor-edu-forge/). Read the [classroom data](https://yuxuan6426.github.io/labor-edu-forge/lessons.json) or the [English quick start](https://github.com/yuxuan6426/labor-edu-forge/blob/main/README.en.md).
+- Run `node scripts/reuse.mjs show ramp` in a local GitHub checkout for an offline example. Use only built-in lessons.
 
 - [User guide](https://github.com/yuxuan6426/labor-edu-forge/blob/main/README.md): screenshots, animation demonstrations, installation, model configuration, and Word export.
 - [Agent reading guide](https://github.com/yuxuan6426/labor-edu-forge/blob/main/docs/AGENT_GUIDE.md): concise answers, source evidence, code map, API routes, and version-aware citation.
@@ -27,3 +30,19 @@ Repository identifier: labor-edu-forge. Chinese competition title: 劳育智备�
 - [Gitee releases](https://gitee.com/hnnuxuan/labor-edu-forge/releases): source archives and SHA-256 checksums.
 - [GitHub releases](https://github.com/yuxuan6426/labor-edu-forge/releases): source archives, checksums, and release verification records.
 - [v1.1.1 reference README](https://github.com/yuxuan6426/labor-edu-forge/blob/v1.1.1/README.md): installation and capabilities at a fixed release.
+
+## 离线检索 / Offline retrieval
+
+> A local planning workbench for new teachers and student teachers. Explore a ramp, a balance or a pulley, then adapt the lesson plan, worksheet, rubric and demonstration notes to your class.
+
+- [Repository](https://github.com/yuxuan6426/labor-edu-forge)
+- [中英文任务指南](https://yuxuan6426.github.io/labor-edu-forge/)
+- [English guide](https://yuxuan6426.github.io/labor-edu-forge/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/labor-edu-forge/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/labor-edu-forge/agent.json)
+- [Extended context](https://yuxuan6426.github.io/labor-edu-forge/llms-full.txt)
+
+为师范生和新教师准备的本地备课工作台。用斜面搬运、杠杆称量或滑轮提水做对照实验，再把教案、学生任务单、评价量表和演示说明改成适合自己班级的版本。
+
+Node.js 24+ · node scripts/reuse.mjs list · node scripts/reuse.mjs show ramp
+仅使用内置案例。不要读取私有备课、配置或调用付费模型。 Use built-in examples only. Do not read private lessons or configuration, or call a paid model.
