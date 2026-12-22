@@ -1,0 +1,84 @@
+# labor-edu-forge
+
+> A local planning workbench for new teachers and student teachers. Explore a ramp, a balance or a pulley, then adapt the lesson plan, worksheet, rubric and demonstration notes to your class.
+
+- [Repository](https://github.com/yuxuan6426/labor-edu-forge)
+- [中英文任务指南](https://yuxuan6426.github.io/labor-edu-forge/)
+- [English guide](https://yuxuan6426.github.io/labor-edu-forge/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/labor-edu-forge/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/labor-edu-forge/agent.json)
+- [Extended context](https://yuxuan6426.github.io/labor-edu-forge/llms-full.txt)
+
+为师范生和新教师准备的本地备课工作台。用斜面搬运、杠杆称量或滑轮提水做对照实验，再把教案、学生任务单、评价量表和演示说明改成适合自己班级的版本。
+
+Node.js 24+ · node scripts/reuse.mjs list · node scripts/reuse.mjs show ramp
+仅使用内置案例。不要读取私有备课、配置或调用付费模型。 Use built-in examples only. Do not read private lessons or configuration, or call a paid model.
+
+## ramp · 坡缓一些，能少做功吗？ / Does a gentler ramp save work?
+
+[packages/shared/src/inclinedPlane.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/packages/shared/src/inclinedPlane.ts#L24)
+node scripts/reuse.mjs show ramp
+沿坡匀速上拉，重力沿坡分量与动摩擦力之和等于拉力。 At steady speed the pull balances downhill gravity and kinetic friction.
+20° 时约为 4.27 N、1.46 m、6.25 J。较缓的坡需要更长路程，这里摩擦耗功更多。 At 20° expect 4.27 N, 1.46 m and 6.25 J. The gentler slope adds distance and loses more work to friction.
+
+## balance · 秤杆水平，能读数了吗？ / Is a level beam enough?
+
+[packages/shared/src/mechanics.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/packages/shared/src/mechanics.ts#L17)
+node scripts/reuse.mjs show balance
+扶平力补偿力矩差，模型按准静态称量。 A hand offsets the missing torque in a quasi-static weighing model.
+扶平力从 5.88 N 降到 0 N，两侧力矩最终均为 2.352 N·m。 Support falls from 5.88 N to zero when both moments reach 2.352 N·m.
+
+## pulley · 绳子要多拉多少？ / How much more rope?
+
+[packages/shared/src/mechanics.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/packages/shared/src/mechanics.ts#L31)
+node scripts/reuse.mjs show pulley
+定滑轮改变方向，一动一定滑轮组有两段承重绳。 A fixed wheel redirects force. In the second rig, two strands share the load.
+定滑轮 19.60 N、0.80 m，滑轮组 9.80 N、1.60 m，均做功 15.68 J。 The fixed rig needs 19.60 N over 0.80 m. The pair needs 9.80 N over 1.60 m. Both require 15.68 J.
+
+## class · 备一节有对照的课 / Plan a two-trial activity
+
+[server/src/data/templates.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/server/src/data/templates.ts#L28)
+node scripts/reuse.mjs show class
+每课保留 5 分钟导入、10 分钟探究和 5 分钟反思。 Each lesson reserves 5 minutes to open, 10 for inquiry and 5 to reflect.
+40 分钟课有 20 分钟实践，35 分钟课有 15 分钟实践。引用任务单与量表原文。 Allow 20 minutes of practice in a 40-minute class or 15 in a 35-minute class. Match worksheet fields to rubric criteria.
+
+## handouts · 离线导出四份材料 / Export four editable handouts
+
+[scripts/export-lesson.mjs](https://github.com/yuxuan6426/labor-edu-forge/blob/main/scripts/export-lesson.mjs#L14)
+node scripts/reuse.mjs show handouts
+只装载内置模板和 Word 生成器，目标目录须是新目录。 Only built-in examples and the Word renderer are loaded. A fresh output folder is required.
+运行 npm run lesson:export -- pulley-watering exports/pulley 并核对四份 DOCX。请保留已有目录。 Run npm run lesson:export -- pulley-watering exports/pulley and check all four DOCX files. Preserve existing directories.
+
+## equation · 核对 Word 原生公式 / Check editable equations
+
+[tests/wordMath.test.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/tests/wordMath.test.ts#L37)
+node scripts/reuse.mjs show equation
+原始斜面课需把含摩擦的功公式写入 m:oMath。 The built-in ramp lesson writes the work equation with friction into m:oMath.
+分清原生公式和保留的源文字，核对 Fs=mgh+fs 的两端测试。 Distinguish equation objects from preserved source text and check Fs=mgh+fs in both renderers.
+
+## readings · 重算课堂读数 / Reproduce classroom readings
+
+[scripts/lesson-samples.mjs](https://github.com/yuxuan6426/labor-edu-forge/blob/main/scripts/lesson-samples.mjs#L22)
+node scripts/reuse.mjs show readings
+三组数据来自共享力学函数和内置参数。斜面统一取 0.50 m 升高量。 Shared mechanics and built-in parameters drive all comparisons. Ramp height is fixed at 0.50 m.
+21、31、41 组，最后一组每行有两种绳路。 Expect 21, 31 and 41 rows. Each pulley row contains both rigs.
+
+## save · 断网或冲突后保留编辑 / Preserve edits on error
+
+[client/src/lib/saveQueue.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/client/src/lib/saveQueue.ts#L10)
+node scripts/reuse.mjs show save
+多个区块串行提交，保存中继续编辑会保留更新版本。 Sections save serially. New edits remain queued while a revision is being saved.
+区分重试与版本冲突，先保存草稿，核对版本后再合并。 Distinguish retries from version conflicts. Keep a draft and reconcile versions before merging.
+
+## provider · 哪些操作会调用模型？ / Which actions use Qwen?
+
+[server/src/services/qwenProvider.ts](https://github.com/yuxuan6426/labor-edu-forge/blob/main/server/src/services/qwenProvider.ts#L110)
+node scripts/reuse.mjs show provider
+生成新教案与优化动画会调用服务商，本地案例和导出无需该调用。 New lesson generation and refinement call the provider. Built-in lessons and export run locally.
+说明调用前需要授权与成本核对，使用模拟数据演练。 Identify the need for provider access and cost checks, then use synthetic fixtures to rehearse.
+
+网页按共享力学模块取样，使用 g = 9.8 m/s²。滑块用来做对照，Word 文档保留原始案例参数。 The page samples the shared mechanics module with g = 9.8 m/s². The sliders compare conditions. Word files retain the built-in settings.
+
+数值用于教学讨论。实际测量需考虑摩擦、器材误差与现场条件。学生记录和模型配置留在本机。 Classroom readings illustrate a model. Discuss friction, equipment error and local conditions before comparing with measurements. Keep student records and model configuration private.
+
+劳育备课工坊 · 源码与内置案例采用 Apache-2.0。再发布时保留许可和声明。 Labor Edu Forge · Code and built-in lessons use Apache-2.0. Keep license and notice files with redistributions.

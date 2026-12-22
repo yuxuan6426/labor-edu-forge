@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从搬一箱器材开始，备好一节劳动课</title>
+<meta name="description" content="为师范生和新教师准备的本地备课工作台。用斜面搬运、杠杆称量或滑轮提水做对照实验，再把教案、学生任务单、评价量表和演示说明改成适合自己班级的版本。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 26H31M3 24L31 11V24" stroke="currentColor" stroke-width="1.9"/><rect x="8" y="10" width="11" height="10" fill="var(--accent)" transform="rotate(-25 13.5 15)"/></svg><span>劳育备课工坊</span></a>
+<div class="links"><a href="#desk"><span lang="zh-CN" class="zh">试一试</span><span lang="en" class="en">Try a lesson</span></a><a href="#papers"><span lang="zh-CN" class="zh">领材料</span><span lang="en" class="en">Handouts</span></a><a href="#studio"><span lang="zh-CN" class="zh">搭工作台</span><span lang="en" class="en">Setup</span></a><a href="#find"><span lang="zh-CN" class="zh">查原理</span><span lang="en" class="en">Sources</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/labor-edu-forge" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell lesson" id="desk">
+<div class="lesson-head">
+ <div><span class="eyebrow"><span lang="zh-CN" class="zh">给师范生和新教师的劳动课</span><span lang="en" class="en">A teaching lab for new educators</span></span>
+ <h1 id="question"></h1>
+ <p id="situation"></p><p><span lang="zh-CN" class="zh">用劳育备课工坊做一次课堂对照。学生先猜，再看读数。备课时，直接取走能改的教案、任务单、量表和演示说明。</span><span lang="en" class="en">Run a two-trial activity with Labor Edu Forge. Ask for a prediction, check the readings, then adapt the lesson plan, worksheet, rubric and demonstration notes.</span></p>
+ <div class="actions"><a class="cta primary" href="#papers"><span lang="zh-CN" class="zh">拿这节课的讲义</span><span lang="en" class="en">Get the handouts</span> ↓</a><a href="#studio"><span lang="zh-CN" class="zh">在本机备课</span><span lang="en" class="en">Plan locally</span> ↗</a></div>
+ <span class="class-meta" id="classMeta"></span>
+ </div>
+ <article class="instrument">
+  <div class="selectors" role="group" data-label="选择课堂场景|Choose a lesson"><button data-case="ramp"><span lang="zh-CN" class="zh">斜面搬运</span><span lang="en" class="en">Ramp</span></button><button data-case="lever"><span lang="zh-CN" class="zh">杠杆称量</span><span lang="en" class="en">Balance</span></button><button data-case="pulley"><span lang="zh-CN" class="zh">滑轮提水</span><span lang="en" class="en">Pulley</span></button></div>
+  <div id="scene"></div>
+  <div class="dial"><div class="line"><label for="readStep" id="stepName"></label><output id="setAt" for="readStep"></output></div>
+  <input id="readStep" type="range" min="0" max="20" step="1" value="10">
+  <div class="line"><span id="leftStop"></span><span id="rightStop"></span></div></div>
+  <div class="meters" id="meters"></div>
+ </article>
+</div>
+<section class="two-tries" id="try">
+ <div class="chalk"><span class="eyebrow"><span lang="zh-CN" class="zh">课堂对照</span><span lang="en" class="en">Compare trials</span></span>
+ <h2 id="why"></h2><p id="discussion"></p><p id="conditions"></p>
+ <button id="sourceTask" class="textlink"></button></div>
+ <div class="ledger">
+ <table><caption id="noteTitle"></caption><thead id="fields"></thead><tbody id="lines"></tbody></table>
+ <div class="line"><button id="pin"></button><button class="textlink" id="copyNotes"><span lang="zh-CN" class="zh">复制课堂记录</span><span lang="en" class="en">Copy readings</span></button></div>
+ <p id="howPin"></p>
+ </div>
+</section>
+</section>
+<section class="handout tint" id="papers"><div class="shell breath">
+ <div class="end-title"><div><span class="eyebrow"><span lang="zh-CN" class="zh">备课材料 · 中文 DOCX</span><span lang="en" class="en">Editable DOCX · Chinese</span></span><h2 id="className"></h2></div>
+  <p><span lang="zh-CN" class="zh">选一节课，按需要下载。课前用教案分时间，课上把任务单发给小组，课后用量表逐项反馈。演示说明保留内置参数，滑块只改变网页读数。</span><span lang="en" class="en">Choose a class and take the files you need. Plan the timing, distribute the worksheet and assess the evidence. The demonstration notes retain the original parameters when you adjust the slider.</span></p>
+ </div>
+ <div class="lesson-switch" role="group" data-label="换一套讲义|Choose a handout set"><button data-case="ramp"><span lang="zh-CN" class="zh">斜面搬运</span><span lang="en" class="en">Ramp</span></button><button data-case="lever"><span lang="zh-CN" class="zh">杠杆称量</span><span lang="en" class="en">Balance</span></button><button data-case="pulley"><span lang="zh-CN" class="zh">滑轮提水</span><span lang="en" class="en">Pulley</span></button></div>
+ <div class="takeaway"><div class="copybook">
+  <p id="gear"></p>
+  <ol id="timetable"></ol>
+  <h3 id="miniQuestion"></h3>
+  <dl id="lessonPlan"></dl>
+ </div>
+ <div class="files"><div id="docLinks"></div><button class="textlink" id="caseLink"><span lang="zh-CN" class="zh">复制本课链接</span><span lang="en" class="en">Copy a link to this lesson</span></button></div></div>
+</div></section>
+<section id="studio" class="shell workplace breath">
+ <div class="studio-copy">
+  <span class="eyebrow"><span lang="zh-CN" class="zh">自己的课，自己改</span><span lang="en" class="en">Adapt the lesson</span></span>
+  <h2><span lang="zh-CN" class="zh">按班级和器材调整一节课</span><span lang="en" class="en">Fit the lesson to your class</span></h2>
+  <p><span lang="zh-CN" class="zh">只改讲义，用 Word 打开上面的文档即可。想在课堂上暂停动画、拖到某一秒讲解，用 Node.js 24+ 在本地启动工作台，再点「案例模板」。</span><span lang="en" class="en">Edit the documents in Word. To pause and scrub the full animation, start the Chinese workbench locally with Node.js 24+ and choose 案例模板 (Examples).</span></p>
+  <div class="install"><pre id="startCmd">git clone https://github.com/yuxuan6426/labor-edu-forge.git
+cd labor-edu-forge
+npm ci
+npm run dev</pre><button id="copyInstall" class="textlink"><span lang="zh-CN" class="zh">复制启动命令</span><span lang="en" class="en">Copy setup</span></button></div>
+  <p><span lang="zh-CN" class="zh">打开 localhost:5173。内置课无需密钥。选「基于案例备课」生成新课或让 Qwen 优化动画时，需要在本机服务端配置模型，相关内容会发送给服务商，可能产生费用。</span><span lang="en" class="en">Open localhost:5173. Built-in lessons need no key. Generating a lesson or refining an animation with Qwen needs server-side configuration. These requests send content to the provider and can incur charges.</span></p>
+ </div>
+ <figure><img src="workbench.png" width="1600" height="1000" alt="劳育备课工坊的斜面搬运教学流程与动画播放器 · Ramp lesson and playback controls"><figcaption><a href="workbench.png"><span lang="zh-CN" class="zh">工作台实拍 · 点开查看原图</span><span lang="en" class="en">Workbench screenshot · Open full size</span></a></figcaption>
+ <details><summary><span lang="zh-CN" class="zh">不启动网页，直接生成讲义</span><span lang="en" class="en">Generate handouts without a server</span></summary>
+ <p><span lang="zh-CN" class="zh">安装依赖后，在 GitHub main 副本根目录执行以下命令。每次使用一个新目录，便能保留旧稿。</span><span lang="en" class="en">After installation, run this from the GitHub main checkout. Pick a fresh directory to keep your edits.</span></p>
+ <pre id="exportCmd"></pre><button id="copyExport" class="textlink"><span lang="zh-CN" class="zh">复制本课命令</span><span lang="en" class="en">Copy export</span></button></details>
+ <div class="actions"><a href="https://github.com/yuxuan6426/labor-edu-forge#开始使用"><span lang="zh-CN" class="zh">本地使用说明</span><span lang="en" class="en">Setup guide</span> ↗</a><a href="lessons.json" download><span lang="zh-CN" class="zh">下载 93 组读数</span><span lang="en" class="en">All 93 readings</span> ↓</a></div></figure>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/labor-edu-forge">README</a></p></noscript>
+</body></html>
